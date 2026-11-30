@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+/* Ahiia brand palette — use as bg-brand-950, text-brand-800, etc. */
+@theme {
+  --color-brand-950: #0A0F2C;
+  --color-brand-900: #141B4D;
+  --color-brand-800: #1E2A78;
+  --color-brand-300: #8B9BDE;
+  --color-accent-violet: #6C5CFF;
+  --color-accent-cyan: #1FC8F5;
+  --color-canvas: #F4F5F9;
+}
+
 @layer base {
   html,
   body {
@@ -164,4 +175,18 @@
 
 .animate-sheet-item {
   animation: sheetItemRise 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Admin side drawer */
+@keyframes drawerSlideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-drawer-in { animation: none; }
 }

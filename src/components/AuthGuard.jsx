@@ -1,21 +1,23 @@
 import { Navigate, useLocation } from "react-router-dom";
 import { useCookies } from "react-cookie";
+import { AUTH_ROUTES } from "../config/adminAuth";
+import { hasRole } from "../utils/roles";
 
-export default function AuthGuard({ children, role }) {
+export default function AuthGuard({
+  children,
+  role,
+  signInPath = AUTH_ROUTES.USER_SIGN_IN,
+  unauthorizedPath = AUTH_ROUTES.USER_DASHBOARD,
+}) {
   const [cookies] = useCookies(["accessToken", "userData"]);
   const location = useLocation();
 
   if (!cookies.accessToken) {
-    return <Navigate to="/login" replace state={{ from: location.pathname + location.search + location.hash }} />;
+    return <Navigate to={signInPath} replace state={{ from: location.pathname + location.search + location.hash }} />;
   }
 
-  if (role) {
-    const roles = Array.isArray(cookies.userData?.roles)
-      ? cookies.userData.roles
-      : [];
-    if (!roles.map((r) => String(r).toLowerCase()).includes(role.toLowerCase())) {
-      return <Navigate to="/dashboard" replace />;
-    }
+  if (!hasRole(cookies.userData, role)) {
+    return <Navigate to={unauthorizedPath} replace />;
   }
 
   return children;

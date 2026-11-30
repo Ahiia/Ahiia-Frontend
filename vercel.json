@@ -11,7 +11,7 @@
   "headers": [
     { "source": "/dashboard/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }] },
     { "source": "/admin/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }] },
-    { "source": "/:page(login|signup|otp|onboarding|forgot-password)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }] },
+    { "source": "/:page(login|admin-sign-in|signup|otp|onboarding|forgot-password)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }] },
     { "source": "/reset-password/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }] },
     {
       "source": "/(.*)",

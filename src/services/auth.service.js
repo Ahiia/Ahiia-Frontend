@@ -1,6 +1,7 @@
 import { api } from "../api/api";
 import { ENDPOINTS } from "../api/endpoints";
 import { refreshSessionToken } from "../api/tokenRefresh";
+import { AUTH_ROUTES } from "../config/adminAuth";
 
 export const register = async (payload) => {
   const response = await api.post(ENDPOINTS.REGISTER, payload);
@@ -42,12 +43,12 @@ export const googleAuth = async (payloadOrToken) => {
   return response.data;
 };
 
-export const logout = async (clearCookies) => {
+export const logout = async (clearCookies, redirectTo = AUTH_ROUTES.USER_SIGN_IN) => {
   try {
     await api.post(ENDPOINTS.LOGOUT);
   } finally {
     if (typeof clearCookies === "function") clearCookies();
-    window.location.href = "/login";
+    window.location.href = redirectTo;
   }
 };
 
