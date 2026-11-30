@@ -32,6 +32,26 @@ import AuthGuard from "./components/AuthGuard";
 import PageMetadata from "./seo/PageMetadata.jsx";
 import Pricing from "./landing/pages/Pricing";
 import Billing from "./dashboard/userDashboard/Billing";
+import AdminSignIn from "./landing/auth/AdminSignIn";
+import { ADMIN_PREVIEW_MODE, ADMIN_ROLE, AUTH_ROUTES } from "./config/adminAuth";
+import { ADMIN_NAV_ITEMS } from "./config/adminNavigation";
+import AdminLayout from "./dashboard/adminDashboard/AdminLayout";
+import AdminSectionPlaceholder from "./dashboard/adminDashboard/AdminSectionPlaceholder";
+import AdminUsers from "./dashboard/adminDashboard/users/AdminUsers";
+import UserDetailDrawer from "./dashboard/adminDashboard/users/UserDetailDrawer";
+import AdminAiUsage from "./dashboard/adminDashboard/aiUsage/AdminAiUsage";
+import AdminDocuments from "./dashboard/adminDashboard/documents/AdminDocuments";
+import AdminSubscriptions from "./dashboard/adminDashboard/subscriptions/AdminSubscriptions";
+import SubscriptionDetail from "./dashboard/adminDashboard/subscriptions/SubscriptionDetail";
+import AiRequestDetail from "./dashboard/adminDashboard/aiUsage/AiRequestDetail";
+import AdminReferrals from "./dashboard/adminDashboard/referrals/AdminReferrals";
+import ReferralDetail from "./dashboard/adminDashboard/referrals/ReferralDetail";
+import AdminSystemHealth from "./dashboard/adminDashboard/systemHealth/AdminSystemHealth";
+import IncidentDetail from "./dashboard/adminDashboard/systemHealth/IncidentDetail";
+import AdminSettings from "./dashboard/adminDashboard/settings/AdminSettings";
+
+// Admin sections with real pages (routed explicitly below).
+const BUILT_ADMIN_SECTIONS = new Set(["users", "subscriptions", "documents", "ai-usage", "referrals", "system-health", "settings"]);
 
 const App = () => {
   return (
@@ -46,6 +66,7 @@ const App = () => {
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password/:token" element={<ResetPassword />} />
         <Route path="/onboarding" element={<Onboarding />} />
+        <Route path={AUTH_ROUTES.ADMIN_SIGN_IN} element={<AdminSignIn />} />
 
         {/* User Dashboard */}
         <Route
@@ -85,15 +106,36 @@ const App = () => {
 
         {/* Admin Dashboard using the exact same structure */}
         <Route
-          path="/admin"
+          path={AUTH_ROUTES.ADMIN_DASHBOARD}
           element={
-            <AuthGuard role="Admin">
-              <DashboardLanding role="admin" />
-            </AuthGuard>
+            ADMIN_PREVIEW_MODE ? (
+              <AdminLayout />
+            ) : (
+              <AuthGuard role={ADMIN_ROLE} signInPath={AUTH_ROUTES.ADMIN_SIGN_IN}>
+                <AdminLayout />
+              </AuthGuard>
+            )
           }
         >
           <Route index element={<AdminOverview />} />
-          <Route path="overview" element={<AdminOverview />} />
+          <Route path="users" element={<AdminUsers />}>
+            <Route path=":userId" element={<UserDetailDrawer />} />
+          </Route>
+          <Route path="subscriptions" element={<AdminSubscriptions />} />
+          <Route path="subscriptions/:subscriptionId" element={<SubscriptionDetail />} />
+          <Route path="documents" element={<AdminDocuments />} />
+          <Route path="ai-usage" element={<AdminAiUsage />} />
+          <Route path="ai-usage/:requestId" element={<AiRequestDetail />} />
+          <Route path="referrals" element={<AdminReferrals />} />
+          <Route path="referrals/:referralId" element={<ReferralDetail />} />
+          <Route path="system-health" element={<AdminSystemHealth />} />
+          <Route path="system-health/:incidentId" element={<IncidentDetail />} />
+          <Route path="settings" element={<AdminSettings />} />
+          {/* Sections not designed yet show a "coming soon" card */}
+          {ADMIN_NAV_ITEMS.filter((item) => item.segment && !BUILT_ADMIN_SECTIONS.has(item.segment)).map((item) => (
+            <Route key={item.segment} path={item.segment} element={<AdminSectionPlaceholder />} />
+          ))}
+          <Route path="*" element={<Navigate to={AUTH_ROUTES.ADMIN_DASHBOARD} replace />} />
         </Route>
 
         <Route element={<Landing />}>
