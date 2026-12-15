@@ -74,11 +74,29 @@ export const ENDPOINTS = {
 
   // Admin
   ADMIN_OVERVIEW: "/api/v1/admin/overview",
+  ADMIN_USER_STATS: "/api/v1/admin/users/stats",
   ADMIN_USERS: "/api/v1/admin/users",
   ADMIN_USER_BY_ID: (id) => `/api/v1/admin/users/${id}`,
   ADMIN_USER_STATUS: (id) => `/api/v1/admin/users/${id}/status`,
   ADMIN_DOCUMENTS: "/api/v1/admin/documents",
   ADMIN_GENERATIONS: "/api/v1/admin/generations",
+  ADMIN_SUBSCRIPTIONS: "/api/v1/admin/subscriptions",
+  ADMIN_SUBSCRIPTION_BY_ID: (subscriptionId) =>
+    `/api/v1/admin/subscriptions/${subscriptionId}`,
   ADMIN_AI_USAGE: "/api/v1/admin/ai-usage",
+  ADMIN_AI_REQUEST_BY_ID: (requestId) =>
+    `/api/v1/admin/ai-usage/requests/${requestId}`,
+  ADMIN_AI_REQUEST_RETRY: (requestId) =>
+    `/api/v1/admin/ai-usage/requests/${requestId}/retry`,
+  ADMIN_REFERRALS: "/api/v1/admin/referrals",
+  ADMIN_REFERRAL_BY_ID: (referralId) => `/api/v1/admin/referrals/${referralId}`,
   ADMIN_SYSTEM_HEALTH: "/api/v1/admin/system-health",
+  ADMIN_INCIDENT_BY_ID: (incidentId) =>
+    `/api/v1/admin/system-health/incidents/${incidentId}`,
+  ADMIN_SETTINGS: "/api/v1/admin/settings",
+  ADMIN_SETTINGS_PROFILE: "/api/v1/admin/settings/profile",
+  ADMIN_SETTINGS_NOTIFICATION: (key) =>
+    `/api/v1/admin/settings/notifications/${key}`,
+  ADMIN_SETTINGS_PREFERENCES: "/api/v1/admin/settings/preferences",
+  ADMIN_SETTINGS_DEACTIVATION: "/api/v1/admin/settings/deactivation-request",
 };
